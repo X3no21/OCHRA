@@ -1,0 +1,10 @@
+# Local Wi-Fi credentials for real-hardware builds -- copy this file to
+# sdkconfig.defaults.local (gitignored, never committed) and fill in your own
+# network's SSID/password, then include it in SDKCONFIG_DEFAULTS alongside
+# sdkconfig.defaults.real_hw, e.g.:
+#
+#   rm -f sdkconfig
+#   idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults.real_hw;sdkconfig.defaults.local" build
+#
+CONFIG_EXAMPLE_WIFI_SSID="your-network-name"
+CONFIG_EXAMPLE_WIFI_PASSWORD="your-network-password"

@@ -1,0 +1,11 @@
+samples per condition: 30
+CRP ratio during the rounds: 100%
+median without attestation: 111.8 ms
+median with attestation:    129.9 ms
+median difference: 18.1 ms (16.2%)
+mean without attestation: 131.8 ms (max 464 ms)
+mean with attestation:    137.4 ms (max 278 ms)
+mean difference: 5.6 ms (4.3%)
+Mann-Whitney U = 144.0, two-sided p = 6.07e-06
+rank-biserial correlation = 0.68 (slower under attestation in 84% of pairs)
+Cohen's d = 0.10

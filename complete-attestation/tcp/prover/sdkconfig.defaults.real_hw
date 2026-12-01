@@ -1,0 +1,6 @@
+# Build configuration for running the Prover on physical ESP32 hardware over Wi-Fi
+# (as opposed to sdkconfig.defaults.qemu, which uses the emulated OpenCores Ethernet MAC).
+CONFIG_EXAMPLE_USE_QEMU_ETHERNET=n
+# set to the address the Verifier is reachable at from the board
+CONFIG_EXAMPLE_VERIFIER_IP_ADDRESS="192.168.1.184"
+CONFIG_EXAMPLE_VERIFIER_PORT=8080

@@ -1,0 +1,3 @@
+# The dump is printed from app_main's own stack, which the default 3584 bytes cannot hold
+# together with the snapshot buffer.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384

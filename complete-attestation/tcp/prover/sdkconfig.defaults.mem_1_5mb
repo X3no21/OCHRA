@@ -1,0 +1,4 @@
+# Build configuration variant: 1.5 MB attested memory (performance sweep).
+# Uses ESP-IDF's built-in "large" single-app partition table (factory app = 1500K),
+# which fits within the board's declared 2MB flash size, no flash-size change needed.
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y

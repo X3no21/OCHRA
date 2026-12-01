@@ -1,0 +1,13 @@
+readings: 25 (16 provisioning, 9 held-out)
+retained cells: 26774/32768 (81.71%)
+
+genuine responses: 180000   empirical BER 0.367%   max distance 6
+  observed variance 0.470  binomial 0.469  ratio 1.00
+  genuine histogram: {0: 112495, 1: 52828, 2: 12485, 3: 1953, 4: 213, 5: 24, 6: 2}
+impostor responses: 180000   mean distance 64.0  min 41  max 86  (fraction 0.500)
+  observed variance 31.94  binomial(128, 0.5) 32.00
+
+threshold 24: genuine above threshold 0.00e+00 (binomial 2.34e-35), impostor within threshold 0.00e+00
+threshold 32: genuine above threshold 0.00e+00 (binomial 1.36e-50), impostor within threshold 0.00e+00
+
+smallest binomial threshold for round rejection < 1e-3 at the measured BER: 6

@@ -1,0 +1,22 @@
+# Additional configuration used only to build the Prover to run under QEMU
+# (end-to-end test, complete-attestation/tcp/test/run_e2e_test.sh). Does not affect the
+# default configuration used for physical hardware (Wi-Fi, real IP).
+
+CONFIG_IDF_TARGET="esp32"
+
+CONFIG_ETH_ENABLED=y
+CONFIG_ETH_USE_OPENETH=y
+CONFIG_EXAMPLE_USE_QEMU_ETHERNET=y
+CONFIG_EXAMPLE_VERIFIER_IP_ADDRESS="10.0.2.2"
+
+# Under QEMU (TCG emulation, not accelerated by KVM: the Prover's architecture is Xtensa,
+# different from the x86_64 host, so there is no KVM equivalent for this guest/host pair)
+# the hardware SHA accelerator is emulated via MMIO and turns out slower than a pure
+# software implementation; disabling it here (QEMU build only) speeds up attestation
+# noticeably (~4x in our tests).
+CONFIG_MBEDTLS_HARDWARE_SHA=n
+
+# With security_parameter=100 (1024 total CRPs, unchanged from the realistic configuration)
+# the ~1024 PUF queries (one SHA-256 each per area) per attestation take longer than the default 5s task watchdog
+# timeout under TCG emulation; raised to the maximum allowed (range 1-60).
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=60

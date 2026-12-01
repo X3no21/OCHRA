@@ -1,0 +1,8 @@
+# Build configuration variant: 2 MB attested memory (performance sweep).
+# The board's flash chip is actually 4 MB (confirmed via esptool flash-id), so it is
+# safe to declare the true flash size and use a custom partition table with a 2M factory app.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_2mb.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions_2mb.csv"

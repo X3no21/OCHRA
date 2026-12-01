@@ -1,0 +1,76 @@
+menu "OHCRA Prover Configuration"
+
+    config EXAMPLE_USE_QEMU_ETHERNET
+        bool "Use OpenCores Ethernet (QEMU) instead of Wi-Fi"
+        default n
+        select ETH_ENABLED
+        select ETH_USE_OPENETH
+        help
+            Selects the emulated OpenCores Ethernet MAC (only available under QEMU,
+            see CONFIG_ETH_USE_OPENETH) as the network interface instead of the real
+            Wi-Fi station used on physical hardware. This is an additional, opt-in
+            build mode used only for running the firmware in the end-to-end QEMU
+            test (see complete-attestation/tcp/test/); it does not affect or replace
+            the Wi-Fi path used on real ESP32 devices.
+
+    config EXAMPLE_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+        help
+            SSID of the Wi-Fi network the Prover connects to on physical hardware.
+            Set this via `idf.py menuconfig`, or in a local, gitignored
+            sdkconfig.defaults.local (see sdkconfig.defaults.local.example) rather
+            than committing real credentials to sdkconfig.defaults.real_hw.
+
+    config EXAMPLE_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+        help
+            Password of the Wi-Fi network the Prover connects to on physical
+            hardware. See EXAMPLE_WIFI_SSID.
+
+    config EXAMPLE_VERIFIER_IP_ADDRESS
+        string "Verifier IP address"
+        default "192.168.1.184"
+        help
+            IP address of the Verifier the Prover connects to. Defaults to the
+            physical-hardware placeholder LAN address; overridden to the QEMU
+            user-mode networking host alias (10.0.2.2) in sdkconfig.defaults.qemu.
+
+    config EXAMPLE_VERIFIER_PORT
+        int "Verifier TCP port"
+        default 8080
+        range 1 65535
+        help
+            TCP port of the Verifier the Prover connects to.
+
+    config EXAMPLE_VERIFIER_COMMON_NAME
+        string "Common name of the Verifier's TLS certificate"
+        default "ohcra-verifier"
+        help
+            The Prover opens a TLS connection to the Verifier and accepts it only if
+            the server presents the certificate loaded into the firmware at
+            provisioning (complete-attestation/tcp/certs/verifier_cert.pem) with this
+            common name. The Verifier is reached by IP address, so the name is
+            checked here instead of the host name.
+
+    config EXAMPLE_ENABLE_OVERHEAD_WORKLOAD
+        bool "Enable the concurrent-overhead experiment"
+        default n
+        help
+            Starts a background application task next to the attestation task:
+            it repeatedly fetches weather data over HTTP and times every
+            request, tagging it by
+            whether an attestation round was computing for its whole duration.
+            Used only by test/execution-time/run_overhead.sh; the normal
+            attestation path is unchanged when disabled (default).
+
+    config EXAMPLE_OVERHEAD_WORKLOAD_URL
+        string "URL the background task fetches"
+        default "http://api.openweathermap.org/data/2.5/weather?q=Rome,IT&APPID=YOUR_OPENWEATHERMAP_API_KEY"
+        depends on EXAMPLE_ENABLE_OVERHEAD_WORKLOAD
+        help
+            Plain HTTP on purpose: TLS would add a handshake whose cost has
+            nothing to do with attestation and would dominate the timing.
+
+endmenu

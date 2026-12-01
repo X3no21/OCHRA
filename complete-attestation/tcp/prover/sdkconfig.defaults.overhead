@@ -1,0 +1,3 @@
+# Concurrent-overhead experiment (test/execution-time/run_overhead.sh): adds a background HTTP
+# workload next to the attestation task and times it with and without a round computing.
+CONFIG_EXAMPLE_ENABLE_OVERHEAD_WORKLOAD=y
